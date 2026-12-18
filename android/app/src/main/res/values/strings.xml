@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">D´ELEVEL</string>
+    <string name="title_activity_main">D´ELEVEL</string>
+    <string name="package_name">es.delevel.reservas</string>
+    <string name="custom_url_scheme">es.delevel.reservas</string>
+</resources>

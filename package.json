@@ -1,0 +1,22 @@
+{
+  "name": "delevel-reservas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reserva de mesas D´ELEVEL: una sola base de código para web (PWA) y Android (Capacitor).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "sync": "npm run build && npx cap sync android",
+    "test": "node scripts/test-sync.mjs",
+    "icons": "npx capacitor-assets generate --android --assetPath resources"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/browser": "^8.0.5",
+    "@capacitor/core": "^8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.1",
+    "playwright-core": "^1.66.0"
+  }
+}

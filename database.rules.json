@@ -1,0 +1,27 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "pub": {
+      ".read": true,
+      "cfg": {
+        ".write": "auth != null && auth.token.email === 'fullrecambios@gmail.com'"
+      },
+      "taken": {
+        "$k": {
+          ".write": "(auth != null && auth.token.email === 'fullrecambios@gmail.com') || !data.exists()",
+          ".validate": "$k.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{1,2}$/) && newData.hasChildren(['n', 'at']) && newData.child('n').isNumber() && newData.child('n').val() >= 1 && newData.child('n').val() <= 30"
+        }
+      }
+    },
+
+    "res": {
+      ".read": "auth != null && auth.token.email === 'fullrecambios@gmail.com'",
+      "$k": {
+        ".write": "(auth != null && auth.token.email === 'fullrecambios@gmail.com') || (!data.exists() && newData.child('paid').val() === false)",
+        ".validate": "$k.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{1,2}$/) && newData.hasChildren(['date', 't', 'name', 'phone', 'n', 'total', 'paid']) && newData.child('name').isString() && newData.child('name').val().length <= 80 && newData.child('phone').isString() && newData.child('phone').val().length <= 25 && newData.child('n').isNumber() && newData.child('n').val() >= 1 && newData.child('n').val() <= 30 && newData.child('paid').isBoolean()"
+      }
+    }
+  }
+}

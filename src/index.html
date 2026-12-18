@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>D´ELEVEL · Reserva de mesas</title>
+<meta name="description" content="Reserva tu mesa en D´ELEVEL (Albacete) los sábados. Consumición mínima y entradas incluidas.">
+<meta name="theme-color" content="#14001f">
+<meta property="og:title" content="D´ELEVEL · Reserva tu mesa">
+<meta property="og:description" content="Sábados en D´ELEVEL, Albacete. Reserva tu mesa y entra sin pagar entrada.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="sync" id="sync" hidden></div>
+<div class="page">
+  <header class="poster">
+    <span class="kick">Sábados · Albacete</span>
+    <h1 id="lg">D´ELEVEL</h1>
+    <div class="deal">
+      <div class="burst"><b id="b1">45€</b><span>consumición mínima</span></div>
+      <div class="stk" id="b2">Entran 5 sin pagar entrada</div>
+    </div>
+    <div class="addr" id="ad"></div>
+    <div class="banner" id="demo" hidden>MODO PRUEBA: las reservas se guardan solo en este dispositivo. Para compartirlas entre web y app, configura la base de datos (ver README).</div>
+    <div class="banner" id="upd" hidden></div>
+  </header>
+  <div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+  <main id="cli">
+    <section class="step">
+      <h2><span class="num">1</span>Elige tu sábado</h2>
+      <select id="dt" aria-label="Sábado"></select>
+      <div class="sm" id="af" style="margin-top:10px"></div>
+      <div class="bar"><i id="afb"></i></div>
+    </section>
+    <section class="step">
+      <h2><span class="num">2</span>Elige tu mesa</h2>
+      <div class="grid" id="tb"></div>
+      <div class="leg"><span><i style="background:#00f0ff55"></i>Libre</span><span><i style="background:var(--pink)"></i>Tu mesa</span><span><i style="background:#ffffff30"></i>Ocupada o bloqueada</span></div>
+    </section>
+    <section class="step">
+      <h2><span class="num">3</span>Personas</h2>
+      <div class="cnt"><button type="button" id="mi" aria-label="Quitar una persona">−</button><output id="np">5</output><button type="button" id="pl" aria-label="Añadir una persona">+</button></div>
+      <div class="sm" id="pn" style="text-align:center"></div>
+    </section>
+    <section class="step">
+      <h2><span class="num">4</span>Tu bebida</h2>
+      <label>Whisky o destilado (elige 1)</label><div class="opts" id="wh"></div>
+      <label>Refresco (elige 1)</label><div class="opts" id="sf"></div>
+    </section>
+    <section class="step">
+      <h2><span class="num">5</span>Tus datos y pago</h2>
+      <label for="nm">Nombre y apellidos</label><input id="nm" autocomplete="name">
+      <label for="tl">Teléfono</label><input id="tl" type="tel" inputmode="tel" autocomplete="tel">
+      <label>Forma de pago</label>
+      <div class="opts"><button type="button" class="o sel" id="pbz">Bizum</button><button type="button" class="o" id="ptr">Transferencia bancaria</button></div>
+      <div class="pay" id="pi"></div>
+      <p class="sm">Usamos tus datos solo para gestionar la reserva de tu mesa.</p>
+    </section>
+    <section class="step">
+      <div class="row"><span>Mesa</span><b id="rm">—</b></div>
+      <div class="row"><span>Consumición mínima (<span id="rn"></span> personas incluidas)</span><b id="rb"></b></div>
+      <div class="row"><span>Personas extra</span><b id="rx"></b></div>
+      <div class="row"><span>Total a pagar</span><span class="tot" id="rt"></span></div>
+      <div class="msg" id="msg" role="alert" hidden></div>
+      <button type="button" class="btn" id="go">Reservar mesa</button>
+    </section>
+  </main>
+
+  <section id="ok" class="step" hidden></section>
+  <section id="adm" hidden></section>
+
+  <div class="foot">+18 · Bebe con responsabilidad<br><button type="button" id="ent">Acceso del local</button></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

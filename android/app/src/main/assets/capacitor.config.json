@@ -1,0 +1,12 @@
+{
+	"appId": "es.delevel.reservas",
+	"appName": "D´ELEVEL",
+	"webDir": "www",
+	"backgroundColor": "#14001f",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"allowMixedContent": false
+	}
+}
